@@ -3,12 +3,11 @@ set -e
 
 TARGET_USER="${1:-auditor}"
 WRAPPER="/usr/local/bin/audit-read-secret"
-SECRET_FILE="/var/www/html/secret_config.php"
 SUDOERS_FILE="/etc/sudoers.d/audit-gateway-${TARGET_USER}"
 
-cat << WRAPPER_EOF > "${WRAPPER}"
+cat << 'WRAPPER_EOF' > "${WRAPPER}"
 #!/bin/bash
-cat "${SECRET_FILE}"
+cat /var/www/html/secret_config.php
 WRAPPER_EOF
 
 chown root:root "${WRAPPER}"
