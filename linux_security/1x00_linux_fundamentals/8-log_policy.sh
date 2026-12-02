@@ -1,12 +1,13 @@
 #!/bin/bash
 set -e
+set -- "${1:-/var/log/app}" "${2:-www-data}"
 
-mkdir -p "${1:-/var/log/app}"
-chown root:$2 "${1:-/var/log/app}"
-chmod 2750 "${1:-/var/log/app}"
+mkdir -p "$1"
+chown root:$2 "$1"
+chmod 2750 "$1"
 
 cat << LOGROTATE_EOF > /etc/logrotate.d/app
-${1:-/var/log/app}/*.log {
+$1/*.log {
     daily
     missingok
     rotate 7
