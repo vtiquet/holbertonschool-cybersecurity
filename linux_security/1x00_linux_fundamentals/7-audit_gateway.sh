@@ -1,9 +1,8 @@
 #!/bin/bash
 set -e
 
-TARGET_USER="${1:-auditor}"
 WRAPPER="/usr/local/bin/audit-read-secret"
-SUDOERS_FILE="/etc/sudoers.d/audit-gateway-${TARGET_USER}"
+SUDOERS_FILE="/etc/sudoers.d/audit-gateway-$1"
 
 cat << 'WRAPPER_EOF' > "${WRAPPER}"
 #!/bin/bash
@@ -13,6 +12,9 @@ WRAPPER_EOF
 chown root:root "${WRAPPER}"
 chmod 0755 "${WRAPPER}"
 
-printf '%s ALL=(root) NOPASSWD: %s\n' "${TARGET_USER}" "${WRAPPER}" > "${SUDOERS_FILE}"
+cat << 'SUDO_EOF' > "${SUDOERS_FILE}"
+$1 ALL=(root) NOPASSWD: /usr/local/bin/audit-read-secret
+SUDO_EOF
+
 chmod 0440 "${SUDOERS_FILE}"
 visudo -cf "${SUDOERS_FILE}"
