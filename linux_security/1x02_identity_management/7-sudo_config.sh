@@ -14,10 +14,10 @@ cat << SUDOERS > "$tmp_file"
 ${target_user} ALL=(root) /usr/bin/systemctl restart apache2, /usr/bin/journalctl
 SUDOERS
 
-chmod 0440 "$tmp_file"
+chmod 440 "$tmp_file"
 visudo -cf "$tmp_file"
 
 cp "$tmp_file" "$sudoers_file"
 chown root:root "$sudoers_file"
-chmod 0440 "$sudoers_file"
+chmod 440 "$sudoers_file"
 visudo -c
