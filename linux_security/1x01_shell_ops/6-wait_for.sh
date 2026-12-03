@@ -1,7 +1,5 @@
 #!/bin/bash
-host="${1:-localhost}"
-
-until nc -z "$host" 80; do
+until nc -z "$1" 80; do
     echo "Waiting..."
     sleep 1
 done
