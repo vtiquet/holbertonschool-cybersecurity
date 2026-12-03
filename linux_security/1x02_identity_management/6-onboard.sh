@@ -16,13 +16,10 @@ fi
 passwd -l "$username"
 
 home_dir=$(getent passwd "$username" | cut -d: -f6)
-ssh_dir="${home_dir}/.ssh"
-auth_keys="${ssh_dir}/authorized_keys"
+mkdir -p "${home_dir}/.ssh"
+chmod 700 "${home_dir}/.ssh"
 
-mkdir -p "$ssh_dir"
-chmod 700 "$ssh_dir"
+printf '%s\n' "$pubkey" >> "${home_dir}/.ssh/authorized_keys"
+chmod 600 "${home_dir}/.ssh/authorized_keys"
 
-printf '%s\n' "$pubkey" >> "$auth_keys"
-chmod 600 "$auth_keys"
-
-chown -R "${username}:${username}" "$home_dir"
+chown -R "${username}:${username}" "${home_dir}"
