@@ -1,7 +1,8 @@
 #!/bin/bash
 host="${1:-localhost}"
-until (echo > "/dev/tcp/$host/80") >/dev/null 2>&1; do
+until (exec 3<>"/dev/tcp/$host/80") 2>/dev/null; do
     echo "Waiting..."
     sleep 1
 done
+exec 3>&- 3<&-
 echo "Service UP!"
