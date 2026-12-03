@@ -1,5 +1,9 @@
 #!/bin/bash
-input_file="${1:-/opt/hr/to_delete.txt}"
+if [ -n "$1" ]; then
+    input_file="$1"
+else
+    input_file="/opt/hr/to_delete.txt"
+fi
 
 while IFS= read -r username || [ -n "$username" ]; do
     [ -z "$username" ] && continue
