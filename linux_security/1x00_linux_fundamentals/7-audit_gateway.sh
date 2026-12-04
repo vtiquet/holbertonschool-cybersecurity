@@ -12,7 +12,7 @@ WRAPPER_EOF
 chown root:root "${WRAPPER}"
 chmod 0755 "${WRAPPER}"
 
-cat << 'SUDO_EOF' > "${SUDOERS_FILE}"
+cat << SUDO_EOF > "${SUDOERS_FILE}"
 $1 ALL=(root) NOPASSWD: /usr/local/bin/audit-read-secret
 SUDO_EOF
 
