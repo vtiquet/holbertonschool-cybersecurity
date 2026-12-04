@@ -1,0 +1,2 @@
+ls -la /etc
+FLAG: 277985344c738efbef9aed260fcb6811
