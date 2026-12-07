@@ -43,3 +43,9 @@ which is why SIGKILL exists as a last resort.
 Unlike SIGTERM, SIGKILL is handled by the kernel: the process cannot
 catch, block or ignore it, and gets no chance to clean up. It is the last
 resort for processes that ignore SIGTERM.
+
+### 6. The Pause
+`6-freeze.sh` takes a PID and sends it SIGSTOP. The process is frozen
+in memory with all its state intact (state `T` in `ps`), which allows
+forensic analysis without killing it. Like SIGKILL, SIGSTOP cannot be
+caught or ignored. `SIGCONT` resumes the process.
