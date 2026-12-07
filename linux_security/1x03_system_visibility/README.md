@@ -12,3 +12,16 @@ prints the first line after the header, skipping `ps` itself.
 Tested on the lab target after deploying with `scp` and running
 through `ssh`. The PID changes between runs because the process respawns,
 so it is computed each time rather than hard-coded.
+
+### 1. The /proc Truth
+`1-proc_env.sh` takes a PID and prints the environment of that process
+by reading `/proc/<PID>/environ`, converting the null-byte separators to
+newlines with `tr`. Reading `/proc` directly bypasses `ps`, so it still
+works if the `ps` binary was replaced. The file is only readable by the
+process owner or root.
+
+### 2. The Zombie Hunter
+`2-zombies.sh` prints the PIDs of all zombie processes, one per line.
+It lists every process with its state using `ps`, and `awk` keeps those
+whose state is `Z`. A zombie has exited but its parent has not read its
+exit status with `wait()`.
