@@ -37,3 +37,9 @@ upward shows what launched a suspicious process.
 SIGTERM asks a process to shut down cleanly: it can catch the signal,
 save data, close connections and exit. A process may also ignore it,
 which is why SIGKILL exists as a last resort.
+
+### 5. The Terminator
+`5-kill.sh` takes a PID and sends it SIGKILL (signal 9) with `kill -9`.
+Unlike SIGTERM, SIGKILL is handled by the kernel: the process cannot
+catch, block or ignore it, and gets no chance to clean up. It is the last
+resort for processes that ignore SIGTERM.
