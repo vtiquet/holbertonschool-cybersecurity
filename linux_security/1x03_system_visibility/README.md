@@ -49,3 +49,10 @@ resort for processes that ignore SIGTERM.
 in memory with all its state intact (state `T` in `ps`), which allows
 forensic analysis without killing it. Like SIGKILL, SIGSTOP cannot be
 caught or ignored. `SIGCONT` resumes the process.
+
+### 7. The Listener
+`7-listening.sh` lists all listening TCP sockets on IPv4 as port numbers
+only, one per line, sorted numerically. It uses `ss` with the IPv4, TCP,
+listening and numeric options, `grep LISTEN` to keep listening sockets,
+`awk` to keep the port after the last colon, and `sort -n` to sort
+numerically.
