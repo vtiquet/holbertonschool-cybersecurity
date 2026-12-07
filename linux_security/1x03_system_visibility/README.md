@@ -31,3 +31,9 @@ exit status with `wait()`.
 `ps -o ppid= -p <PID>`, where the trailing `=` removes the header, and
 `awk` strips the padding so that only the number remains. Following PPIDs
 upward shows what launched a suspicious process.
+
+### 4. The Polite Request
+`4-term.sh` takes a PID and sends it SIGTERM (signal 15) with `kill -15`.
+SIGTERM asks a process to shut down cleanly: it can catch the signal,
+save data, close connections and exit. A process may also ignore it,
+which is why SIGKILL exists as a last resort.
