@@ -25,3 +25,9 @@ process owner or root.
 It lists every process with its state using `ps`, and `awk` keeps those
 whose state is `Z`. A zombie has exited but its parent has not read its
 exit status with `wait()`.
+
+### 3. The Family Tree
+`3-parent.sh` takes a PID and prints its parent PID. It uses
+`ps -o ppid= -p <PID>`, where the trailing `=` removes the header, and
+`awk` strips the padding so that only the number remains. Following PPIDs
+upward shows what launched a suspicious process.
