@@ -63,3 +63,10 @@ listening on it. It uses `lsof -n -P -iTCP:<port> -sTCP:LISTEN` (no host or
 port name resolution, TCP sockets on that port, listening state only) and
 `awk` to print the command name from the first result. Without root
 privileges, `lsof` only shows the caller's own processes.
+
+### 9. User to Process
+`9-process_user.sh` takes a PID and prints the username of the process
+owner with `ps -o user= -p <PID>`, where the trailing `=` removes the
+header. The owner shows what a process is allowed to do: a web server
+running as `www-data` suggests a web compromise, while `root` means full
+privileges.
