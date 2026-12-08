@@ -78,3 +78,10 @@ with `date -d '30 minutes ago' +%s`, filters sshd lines with `grep`, and
 converts each line's syslog timestamp with `date -d` to compare it with
 the cutoff. It runs as root through the lab's rules because `auth.log` is
 not readable by unprivileged users.
+
+### 11. The Kernel Ring
+`11-kernel.sh` searches for `segfault` lines in the persisted kernel
+logs, `/var/log/kern.log` and `/var/log/messages`, each only if it exists,
+and prints the full matching lines. It reads log files instead of calling
+`dmesg`, which many systems restrict for non-root users. A segfault means a
+program accessed memory it was not allowed to and was killed by the kernel.
