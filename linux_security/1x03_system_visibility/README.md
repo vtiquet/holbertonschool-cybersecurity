@@ -70,3 +70,11 @@ owner with `ps -o user= -p <PID>`, where the trailing `=` removes the
 header. The owner shows what a process is allowed to do: a web server
 running as `www-data` suggests a web compromise, while `root` means full
 privileges.
+
+### 10. The Time Machine
+`10-recent_logs.sh` takes a log file path and prints the sshd lines from
+the last 30 minutes, without `journalctl`. It computes the cutoff once
+with `date -d '30 minutes ago' +%s`, filters sshd lines with `grep`, and
+converts each line's syslog timestamp with `date -d` to compare it with
+the cutoff. It runs as root through the lab's rules because `auth.log` is
+not readable by unprivileged users.
