@@ -56,3 +56,11 @@ only, one per line, sorted numerically. It uses `ss` with the IPv4, TCP,
 listening and numeric options, `grep LISTEN` to keep listening sockets,
 `awk` to keep the port after the last colon, and `sort -n` to sort
 numerically.
+
+### 8. Port to PID
+`8-who_listens.sh` takes a port number and prints the name of the process
+listening on it. It uses `lsof -i :<port> -sTCP:LISTEN` and `awk` to print
+the command name. As an unprivileged user, `lsof` cannot see sockets owned
+by other users, so the script falls back to matching the port in the
+process command line with `ps`, which only works when the port appears
+there.
