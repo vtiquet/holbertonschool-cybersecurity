@@ -59,20 +59,6 @@ numerically.
 
 ### 8. Port to PID
 `8-who_listens.sh` takes a port number and prints the name of the process
-listening on it. It uses `lsof -i :<port> -sTCP:LISTEN` and `awk` to print
-the command name. As an unprivileged user, `lsof` cannot see sockets owned
-by other users, so the script falls back to matching the port in the
-process command line with `ps`, which only works when the port appears
-there.
-
-### 8. Port to PID
-`8-who_listens.sh` takes a port number and prints the name of the process
-listening on it. It uses `lsof -n -iTCP:<port> -sTCP:LISTEN` to list the
-processes with a listening TCP socket on that port, and `awk` to print the
-command name from the first result. Without root privileges, `lsof` only
-shows the caller's own processes.
-### 8. Port to PID
-`8-who_listens.sh` takes a port number and prints the name of the process
 listening on it. It uses `lsof -n -P -iTCP:<port> -sTCP:LISTEN` (no host or
 port name resolution, TCP sockets on that port, listening state only) and
 `awk` to print the command name from the first result. Without root
