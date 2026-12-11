@@ -15,22 +15,35 @@ write_firewall_policy() {
     log "N-02 Allowed TCP ports: $(sed -n 's/^ALLOW_TCP=//p' "${FIREWALL_RULES_FILE}" | paste -sd ' ')"
 }
 
-# N-03: persist first, then load the file so it is active now.
+kernel_settings() {
+    echo "net.ipv4.ip_forward=${IPV4_FORWARD}"
+    echo "net.ipv6.conf.all.forwarding=${IPV6_FORWARD}"
+    echo "net.ipv4.icmp_echo_ignore_all=${ICMP_ECHO_IGNORE}"
+}
+
+# Value the running kernel really uses.
+kernel_value() {
+    cat "${PROC_SYS}/${1//.//}" 2>/dev/null
+}
+
+# N-03: persist, load, then read back: sysctl can succeed without applying.
 harden_kernel() {
-    local setting
+    local setting key
     touch "${SYSCTL_FILE}"
     backup_once "${SYSCTL_FILE}"
-    for setting in "net.ipv4.ip_forward=${IPV4_FORWARD}" \
-            "net.ipv6.conf.all.forwarding=${IPV6_FORWARD}" \
-            "net.ipv4.icmp_echo_ignore_all=${ICMP_ECHO_IGNORE}"; do
+    for setting in $(kernel_settings); do
         set_option "${SYSCTL_FILE}" "${setting%%=*}" "${setting}"
         log "N-03 Persisted: ${setting}"
     done
-    if sysctl -p "${SYSCTL_FILE}" >> "${APT_LOG_FILE}" 2>&1; then
-        log "N-03 Kernel settings loaded"
-    else
-        log "N-03 Settings persisted but not all loaded, see ${APT_LOG_FILE}" WARN
-    fi
+    sysctl -p "${SYSCTL_FILE}" >> "${APT_LOG_FILE}" 2>&1
+    for setting in $(kernel_settings); do
+        key="${setting%%=*}"
+        if [[ "$(kernel_value "${key}")" == "${setting#*=}" ]]; then
+            log "N-03 Active: ${setting}"
+        else
+            log "N-03 Persisted but NOT active: ${setting}" WARN
+        fi
+    done
 }
 
 harden_network() {

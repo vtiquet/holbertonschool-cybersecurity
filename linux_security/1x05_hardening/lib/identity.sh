@@ -86,8 +86,8 @@ a auth [default=die] pam_faillock.so authfail\nauth sufficient pam_faillock.so a
     log "I-02 Accounts lock after ${FAIL_LOCK_ATTEMPTS} failed attempts"
 }
 
-# I-03
-cleanup_users() {
+# Accounts above the threshold that belong to no admin group.
+unauthorized_users() {
     local user group is_admin
     for user in $(awk -F: -v min="${UID_THRESHOLD}" -v max="${UID_MAX}" \
             '$3 > min && $3 <= max {print $1}' /etc/passwd); do
@@ -95,9 +95,15 @@ cleanup_users() {
         for group in ${ADMIN_GROUPS}; do
             id -nG "${user}" | tr ' ' '\n' | grep -qx "${group}" && is_admin="yes"
         done
-        if [[ "${is_admin}" == "yes" ]]; then
-            log "I-03 Kept administrator: ${user}"
-        elif [[ "${DELETE_USERS}" != "yes" ]]; then
+        [[ "${is_admin}" == "no" ]] && echo "${user}"
+    done
+}
+
+# I-03
+cleanup_users() {
+    local user
+    for user in $(unauthorized_users); do
+        if [[ "${DELETE_USERS}" != "yes" ]]; then
             log "I-03 Would delete: ${user} (DELETE_USERS=no)" WARN
         elif userdel -r "${user}" >> "${APT_LOG_FILE}" 2>&1; then
             log "I-03 Deleted user: ${user}"

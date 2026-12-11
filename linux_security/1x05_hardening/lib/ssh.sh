@@ -78,4 +78,5 @@ harden_ssh() {
     configure_sshd || return 1
     configure_fail2ban
     reload_sshd
+    sleep 1  # let sshd reopen its port before the audit
 }

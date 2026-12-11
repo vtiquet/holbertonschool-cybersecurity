@@ -37,6 +37,7 @@ main() {
     harden_identity
     harden_ssh
     harden_network
+    generate_report
 }
 
 main "$@"
