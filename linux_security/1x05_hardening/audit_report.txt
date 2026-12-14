@@ -1,11 +1,13 @@
 ===============================================
-HARDENING AUDIT REPORT - 2026-12-11 10:02:17
+HARDENING AUDIT REPORT - 2026-12-14 08:51:30
 ===============================================
 [INFO] SSH configured on port 2222.
 [INFO] sshd is listening on port 2222.
 [INFO] SSH password authentication: no.
 [INFO] SSH public key authentication: yes.
 [INFO] SSH root login: no.
+[INFO] SSH access allowed for: student.
+[INFO] SSH keyboard-interactive authentication: no.
 [INFO] Firewall policy /etc/hardening/firewall.rules: ports 2222 80 443 ALLOWED.
 [WARN] Firewall service not activated (policy file only, as required by the lab).
 [WARN] Kernel net.ipv4.ip_forward=0: persisted but NOT active.
@@ -15,6 +17,8 @@ HARDENING AUDIT REPORT - 2026-12-11 10:02:17
 [INFO] Password max age 90 days for new accounts.
 [INFO] Lockout after 5 failures.
 [INFO] pam_faillock active in PAM.
+[INFO] Password max age applied to existing accounts.
+[INFO] pam_faillock account rule present.
 [INFO] Root password locked.
 [INFO] 3 unauthorized users removed: guest temp unknown
 [INFO] No unauthorized user left.

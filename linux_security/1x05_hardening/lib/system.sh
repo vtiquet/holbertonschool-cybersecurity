@@ -112,6 +112,17 @@ pwquality_first() {
         END {exit !(q && u && q < u)}' "${COMMON_PASSWORD}"
 }
 
+firewall_matches() {
+    diff -q <(firewall_policy) "${FIREWALL_RULES_FILE}"
+}
+
+existing_max_age() {
+    awk -F: -v max="${PASS_MAX_DAYS}" -v low="${UID_THRESHOLD}" -v high="${UID_MAX}" '
+        NR == FNR {if ($1 == "root" || ($3 >= low && $3 <= high)) human[$1] = 1; next}
+        ($1 in human) && $5 != max {bad = 1}
+        END {exit bad}' /etc/passwd /etc/shadow
+}
+
 # Every line below is read from the system, not from what the script ran.
 audit_checks() {
     local package setting deleted count remaining ports
@@ -127,9 +138,16 @@ audit_checks() {
     check "SSH root login: ${PERMIT_ROOT_LOGIN}." "SSH root login not enforced." \
         sshd_has permitrootlogin "${PERMIT_ROOT_LOGIN}"
 
+    for setting in ${ALLOWED_SSH_USERS}; do
+        check "SSH access allowed for: ${setting}." "AllowUsers missing: ${setting}." \
+            sshd_has allowusers "${setting}"
+    done
+    check "SSH keyboard-interactive authentication: ${PASSWORD_AUTH}." "Keyboard-interactive not enforced." \
+        sshd_has kbdinteractiveauthentication "${PASSWORD_AUTH}"
+
     ports=$(sed -n 's/^ALLOW_TCP=//p' "${FIREWALL_RULES_FILE}" 2>/dev/null | paste -sd ' ')
-    check "Firewall policy ${FIREWALL_RULES_FILE}: ports ${ports} ALLOWED." "Firewall policy missing or incomplete." \
-        grep -qx "ALLOW_TCP=${SSH_PORT}" "${FIREWALL_RULES_FILE}"
+    check "Firewall policy ${FIREWALL_RULES_FILE}: ports ${ports} ALLOWED." "Firewall policy missing or different from the configuration." \
+        firewall_matches
     report_line WARN "Firewall service not activated (policy file only, as required by the lab)."
 
     for setting in $(kernel_settings); do
@@ -150,6 +168,10 @@ audit_checks() {
         grep -qx "deny = ${FAIL_LOCK_ATTEMPTS}" "${FAILLOCK_CONF}"
     check "pam_faillock active in PAM." "pam_faillock missing from PAM." \
         grep -q '^auth.*pam_faillock.so authfail' "${COMMON_AUTH}"
+    check "Password max age applied to existing accounts." "An existing account has no ${PASS_MAX_DAYS} days limit." \
+        existing_max_age
+    check "pam_faillock account rule present." "pam_faillock account rule missing." \
+        grep -q '^account.*pam_faillock.so' "${COMMON_ACCOUNT}"
     check "Root password locked." "Root password not locked." root_locked
 
     deleted=$(sed -n 's/.*I-03 Deleted user: //p' "${LOG_FILE}" | sort -u)

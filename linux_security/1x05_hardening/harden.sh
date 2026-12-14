@@ -23,6 +23,21 @@ log() {
 
 log "Hardening framework initialized"
 
+fail() {
+    log "$1" ERROR
+    echo "[ERROR] $1" >&2
+    exit 1
+}
+
+# A missing or wrong value must stop the run BEFORE anything is modified.
+while read -r name; do
+    [[ -n "${!name:-}" ]] || fail "Empty configuration value: ${name}"
+done < <(sed -n 's/^\([A-Z0-9_]*\)=.*/\1/p' "${SCRIPT_DIR}/config/harden.cfg")
+for name in SSH_PORT HTTP_PORT HTTPS_PORT PASS_MIN_LEN PASS_MAX_DAYS FAIL_LOCK_ATTEMPTS; do
+    [[ "${!name:-}" =~ ^[1-9][0-9]*$ ]] || fail "Not a positive number: ${name}"
+done
+(( SSH_PORT <= 65535 )) || fail "SSH_PORT out of range: ${SSH_PORT}"
+
 for library in network ssh identity system; do
     if ! source "${SCRIPT_DIR}/lib/${library}.sh"; then
         log "Cannot load library: ${library}" ERROR

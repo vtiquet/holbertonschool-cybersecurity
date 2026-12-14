@@ -1,16 +1,19 @@
 #!/bin/bash
 # Network hardening functions. Sourced by harden.sh.
 
+# Expected content of the policy file, built from the configuration only.
+firewall_policy() {
+    echo "DEFAULT_INPUT=${DEFAULT_INPUT}"
+    echo "DEFAULT_OUTPUT=${DEFAULT_OUTPUT}"
+    echo "ALLOW_TCP=${SSH_PORT}"
+    if [[ "${ALLOW_HTTP}" == "yes" ]]; then echo "ALLOW_TCP=${HTTP_PORT}"; fi
+    if [[ "${ALLOW_HTTPS}" == "yes" ]]; then echo "ALLOW_TCP=${HTTPS_PORT}"; fi
+}
+
 # N-01, N-02: the file is rewritten each run, so it never grows.
 write_firewall_policy() {
     mkdir -p "$(dirname "${FIREWALL_RULES_FILE}")"
-    {
-        echo "DEFAULT_INPUT=${DEFAULT_INPUT}"
-        echo "DEFAULT_OUTPUT=${DEFAULT_OUTPUT}"
-        echo "ALLOW_TCP=${SSH_PORT}"
-        if [[ "${ALLOW_HTTP}" == "yes" ]]; then echo "ALLOW_TCP=${HTTP_PORT}"; fi
-        if [[ "${ALLOW_HTTPS}" == "yes" ]]; then echo "ALLOW_TCP=${HTTPS_PORT}"; fi
-    } > "${FIREWALL_RULES_FILE}"
+    firewall_policy > "${FIREWALL_RULES_FILE}"
     log "N-01 Firewall policy written to ${FIREWALL_RULES_FILE}"
     log "N-02 Allowed TCP ports: $(sed -n 's/^ALLOW_TCP=//p' "${FIREWALL_RULES_FILE}" | paste -sd ' ')"
 }

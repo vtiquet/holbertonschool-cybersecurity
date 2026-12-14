@@ -86,6 +86,15 @@ a auth [default=die] pam_faillock.so authfail\nauth sufficient pam_faillock.so a
     log "I-02 Accounts lock after ${FAIL_LOCK_ATTEMPTS} failed attempts"
 }
 
+# Allowed SSH users and the person running sudo are never deleted.
+is_protected() {
+    local allowed
+    for allowed in ${ALLOWED_SSH_USERS} ${SUDO_USER:-}; do
+        [[ "$1" == "${allowed}" ]] && return 0
+    done
+    return 1
+}
+
 # Accounts above the threshold that belong to no admin group.
 unauthorized_users() {
     local user group is_admin
@@ -95,7 +104,7 @@ unauthorized_users() {
         for group in ${ADMIN_GROUPS}; do
             id -nG "${user}" | tr ' ' '\n' | grep -qx "${group}" && is_admin="yes"
         done
-        [[ "${is_admin}" == "no" ]] && echo "${user}"
+        [[ "${is_admin}" == "no" ]] && ! is_protected "${user}" && echo "${user}"
     done
 }
 
