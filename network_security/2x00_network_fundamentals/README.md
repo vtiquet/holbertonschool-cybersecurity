@@ -8,3 +8,4 @@ CLI scripts and notes for IPv4 binary conversion, subnetting, VLSM, and Linux ro
 * `3-ip2bin.sh` — Converts an IPv4 address (`x.x.x.x`) to 32-bit dotted binary.
 * `4-cidr2mask.sh` — Converts a CIDR prefix length to a dotted decimal subnet mask.
 * `5-network_id.sh` — Computes the Network ID from an IPv4 address and dotted decimal subnet mask via bitwise AND.
+* `6-broadcast.sh` — Computes the broadcast address from an IPv4 address and dotted decimal subnet mask via `Network_ID OR (NOT Subnet_Mask)`.
