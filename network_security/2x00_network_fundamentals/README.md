@@ -1,3 +1,10 @@
 # Network Fundamentals: Architecture & Routing
 
 CLI scripts and notes for IPv4 binary conversion, subnetting, VLSM, and Linux routing inspection.
+
+## Scripts
+* `1-dec2bin.sh` — Converts a decimal integer (`0-255`) to an 8-bit binary string.
+* `2-bin2dec.sh` — Converts an 8-bit binary string to a decimal integer using `bc` (`ibase=2`).
+* `3-ip2bin.sh` — Converts an IPv4 address (`x.x.x.x`) to 32-bit dotted binary.
+* `4-cidr2mask.sh` — Converts a CIDR prefix length to a dotted decimal subnet mask.
+* `5-network_id.sh` — Computes the Network ID from an IPv4 address and dotted decimal subnet mask via bitwise AND.
