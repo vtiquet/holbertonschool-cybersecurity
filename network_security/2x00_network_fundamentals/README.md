@@ -9,3 +9,4 @@ CLI scripts and notes for IPv4 binary conversion, subnetting, VLSM, and Linux ro
 * `4-cidr2mask.sh` — Converts a CIDR prefix length to a dotted decimal subnet mask.
 * `5-network_id.sh` — Computes the Network ID from an IPv4 address and dotted decimal subnet mask via bitwise AND.
 * `6-broadcast.sh` — Computes the broadcast address from an IPv4 address and dotted decimal subnet mask via `Network_ID OR (NOT Subnet_Mask)`.
+* `7-host_range.sh` — Outputs the first and last usable host IP addresses for a given IPv4 address and CIDR prefix.
