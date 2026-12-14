@@ -13,3 +13,4 @@ CLI scripts and notes for IPv4 binary conversion, subnetting, VLSM, and Linux ro
 * `10-tunnel_ip.sh` — Extracts the IPv4 address of the tunnel interface from `ip addr`.
 * `11-decision.sh` — Queries the Linux routing decision for a destination IP address using `ip route get`.
 * `12-gateway.sh` — Outputs the IP address of the default gateway.
+* `13-hop_count.sh` — Counts the number of hops to a target host or IP using `tracepath`.
