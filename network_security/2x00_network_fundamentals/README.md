@@ -12,3 +12,4 @@ CLI scripts and notes for IPv4 binary conversion, subnetting, VLSM, and Linux ro
 * `7-host_range.sh` — Outputs the first and last usable host IP addresses for a given IPv4 address and CIDR prefix.
 * `10-tunnel_ip.sh` — Extracts the IPv4 address of the tunnel interface from `ip addr`.
 * `11-decision.sh` — Queries the Linux routing decision for a destination IP address using `ip route get`.
+* `12-gateway.sh` — Outputs the IP address of the default gateway.
