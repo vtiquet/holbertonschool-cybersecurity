@@ -17,3 +17,4 @@ Diagnostic toolkit for auditing DNS resolution, DHCP lease configuration, local 
 | 4. The CNAME | `4-cname.sh` | Returns the target domain of the `CNAME` record for `$1` if present. | `./4-cname.sh www.github.com` |
 | 5. The MX Record | `5-mx.sh` | Returns mail servers and priority numbers (`MX` records) for `$1`. | `./5-mx.sh google.com` |
 | 5. The MX Record | `5-mx.sh` | Returns mail servers and priority numbers (`MX` records) for `$1`. | `./5-mx.sh google.com` |
+| 6. The TXT Record | `6-txt.sh` | Returns raw `TXT` record strings (SPF, verification tokens, etc.) for `$1`. | `./6-txt.sh google.com` |
