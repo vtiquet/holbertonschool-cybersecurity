@@ -20,3 +20,4 @@ Diagnostic toolkit for auditing DNS resolution, DHCP lease configuration, local 
 | 6. The TXT Record | `6-txt.sh` | Returns raw `TXT` record strings (SPF, verification tokens, etc.) for `$1`. | `./6-txt.sh google.com` |
 | 7. Recursive Trace | `7-root.sh` | Runs `dig +trace` on `$1` and extracts the first responding root nameserver IP. | `./7-root.sh google.com` |
 | 8. Reverse DNS | `8-reverse.sh` | Performs a reverse DNS (`PTR`) lookup for IP `$1`. | `./8-reverse.sh 8.8.8.8` |
+| 9. The SOA | `9-soa.sh` | Returns the primary nameserver from the `SOA` record for `$1`. | `./9-soa.sh google.com` |
