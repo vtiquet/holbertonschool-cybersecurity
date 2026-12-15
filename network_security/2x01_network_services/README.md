@@ -16,3 +16,4 @@ Diagnostic toolkit for auditing DNS resolution, DHCP lease configuration, local 
 | 3. The A Record | `3-address.sh` | Resolves a domain name (`$1`) to its IPv4 `A` record. | `./3-address.sh google.com` |
 | 4. The CNAME | `4-cname.sh` | Returns the target domain of the `CNAME` record for `$1` if present. | `./4-cname.sh www.github.com` |
 | 5. The MX Record | `5-mx.sh` | Returns mail servers and priority numbers (`MX` records) for `$1`. | `./5-mx.sh google.com` |
+| 5. The MX Record | `5-mx.sh` | Returns mail servers and priority numbers (`MX` records) for `$1`. | `./5-mx.sh google.com` |
