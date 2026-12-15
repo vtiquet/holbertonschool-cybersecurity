@@ -1,0 +1,13 @@
+# Network Services: The Directory
+
+Diagnostic toolkit for auditing DNS resolution, DHCP lease configuration, local host overrides, DNS record types, recursive resolution traces, reverse DNS, and zone transfer security.
+
+## Requirements
+- Tested on Kali Linux / Ubuntu 22.04+
+- All Bash scripts start with `#!/bin/bash`, are executable (`chmod +x`), end with a newline, and are strictly 2 lines long (`wc -l` outputs `2`).
+
+## Tasks
+
+| Task | File | Description | Usage |
+| :--- | :--- | :--- | :--- |
+| 0. The Resolver | `0-resolver.sh` | Extracts the primary DNS nameserver IP from `/etc/resolv.conf`. | `./0-resolver.sh` |
