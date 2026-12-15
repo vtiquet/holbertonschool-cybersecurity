@@ -22,3 +22,4 @@ Diagnostic toolkit for auditing DNS resolution, DHCP lease configuration, local 
 | 8. Reverse DNS | `8-reverse.sh` | Performs a reverse DNS (`PTR`) lookup for IP `$1`. | `./8-reverse.sh 8.8.8.8` |
 | 9. The SOA | `9-soa.sh` | Returns the primary nameserver from the `SOA` record for `$1`. | `./9-soa.sh google.com` |
 | 10. Direct Query | `10-direct.sh` | Queries DNS server `$1` directly for the IPv4 `A` record of `$2`. | `./10-direct.sh 8.8.8.8 google.com` |
+| 11. Zone Transfer Check | `11-axfr.sh` | Attempts an `AXFR` zone transfer for domain `$1` against DNS server `$2`. | `./11-axfr.sh acme.corp 10.10.10.5` |
