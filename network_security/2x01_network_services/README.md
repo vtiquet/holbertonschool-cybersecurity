@@ -11,3 +11,4 @@ Diagnostic toolkit for auditing DNS resolution, DHCP lease configuration, local 
 | Task | File | Description | Usage |
 | :--- | :--- | :--- | :--- |
 | 0. The Resolver | `0-resolver.sh` | Extracts the primary DNS nameserver IP from `/etc/resolv.conf`. | `./0-resolver.sh` |
+| 1. The DHCP Server | `1-dhcp.sh` | Extracts the DHCP server identifier IP from NetworkManager DHCPv4 options. | `./1-dhcp.sh` |
