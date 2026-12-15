@@ -13,3 +13,4 @@ Diagnostic toolkit for auditing DNS resolution, DHCP lease configuration, local 
 | 0. The Resolver | `0-resolver.sh` | Extracts the primary DNS nameserver IP from `/etc/resolv.conf`. | `./0-resolver.sh` |
 | 1. The DHCP Server | `1-dhcp.sh` | Extracts the DHCP server identifier IP from NetworkManager DHCPv4 options. | `./1-dhcp.sh` |
 | 2. The Hosts Override | `2-hosts.sh` | Parses `/etc/hosts` and returns the IPv4 address mapped to `localhost`. | `./2-hosts.sh` |
+| 3. The A Record | `3-address.sh` | Resolves a domain name (`$1`) to its IPv4 `A` record. | `./3-address.sh google.com` |
